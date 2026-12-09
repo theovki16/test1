@@ -1,0 +1,146 @@
+{{/* Usage: {{< publications >}} — reads data/publications.yaml (items + highlight), grouped by year, newest first */}}
+{{ $items := site.Data.publications.items }}
+{{ $hl := site.Data.publications.highlight }}
+{{ $years := slice }}
+{{ range $items }}{{ $years = $years | append .year }}{{ end }}
+{{ $years = sort (uniq $years) "value" "desc" }}
+{{ $nj := len (where $items "type" "journal") }}
+{{ $nc := len (where $items "type" "conference") }}
+
+<div class="pub-tools">
+  <div class="pub-filters" role="group" aria-label="Filter by type">
+    <button type="button" class="on" data-f="all">All <span>{{ len $items }}</span></button>
+    <button type="button" data-f="journal">Journal papers <span>{{ $nj }}</span></button>
+    <button type="button" data-f="conference">Conference papers <span>{{ $nc }}</span></button>
+  </div>
+  <input type="search" class="pub-search" placeholder="Search title, author, journal…" aria-label="Search publications">
+</div>
+<div class="pub-adv">
+  <label>Sort by <select class="pub-sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title (A-Z)</option></select></label>
+  <label>From <select class="pub-from"></select></label>
+  <label>to <select class="pub-to"></select></label>
+  <label>Group member <select class="pub-member"><option value="">All members</option></select></label>
+  <label>Journal / conference <select class="pub-venue-sel"><option value="">All venues</option></select></label>
+  <button type="button" class="pub-reset">Reset filters</button>
+</div>
+<p class="pub-count" aria-live="polite"></p>
+<div class="pub-members" hidden>{{ delimit $hl "|" }}</div>
+
+<div class="pub-list">
+{{ range $years }}
+  {{ $y := . }}
+  <section class="pub-yeargroup" data-year="{{ $y }}">
+    <h3 class="pub-year">{{ $y }}</h3>
+    <ol class="pubs">
+      {{ range where $items "year" $y }}
+        {{ $authors := .authors }}
+        {{ range $hl }}{{ $authors = replace $authors . (printf "<strong>%s</strong>" .) }}{{ end }}
+        <li class="pub" data-type="{{ .type }}" data-year="{{ .year }}" data-venue="{{ .venue }}" data-authors="{{ .authors }}">
+          <span class="pub-badge pub-{{ .type }}">{{ index (dict "journal" "Journal" "conference" "Conference" "book-chapter" "Chapter" "preprint" "Preprint") .type }}</span>
+          <span class="pub-title">{{ if .doi }}<a href="https://doi.org/{{ .doi }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</span>
+          <span class="pub-authors">{{ $authors | safeHTML }}</span>
+          <span class="pub-venue">{{ with .venue }}<em>{{ . }}</em>{{ end }}{{ with .details }}, {{ . }}{{ end }}{{ with .doi }} · <a class="pub-doi" href="https://doi.org/{{ . }}">doi:{{ . }}</a>{{ end }}</span>
+        </li>
+      {{ end }}
+    </ol>
+  </section>
+{{ end }}
+</div>
+
+<script>
+(function () {
+  var $ = function (c) { return document.querySelector(c); };
+  var btns = document.querySelectorAll(".pub-filters button"), q = $(".pub-search"), list = $(".pub-list"),
+      sortSel = $(".pub-sort"), fromSel = $(".pub-from"), toSel = $(".pub-to"), memSel = $(".pub-member"), venSel = $(".pub-venue-sel"),
+      count = $(".pub-count"), f = "all";
+  var items = Array.prototype.slice.call(document.querySelectorAll(".pub"));
+  var groups = Array.prototype.slice.call(document.querySelectorAll(".pub-yeargroup"));
+  items.forEach(function (li, i) { li._i = i; li._t = li.querySelector(".pub-title").textContent.trim().toLowerCase(); });
+  var flat = document.createElement("ol"); flat.className = "pubs pub-flat"; flat.hidden = true; list.appendChild(flat);
+
+  function opt(sel, v, label) { var o = document.createElement("option"); o.value = v; o.textContent = label; sel.appendChild(o); }
+  var years = groups.map(function (g) { return +g.dataset.year; }).sort(function (a, b) { return a - b; });
+  years.forEach(function (y) { opt(fromSel, y, y); opt(toSel, y, y); });
+  fromSel.value = years[0]; toSel.value = years[years.length - 1];
+  function counts(key, split) {
+    var c = {}; items.forEach(function (li) { var v = li.dataset[key]; if (!v) return;
+      (split ? split(v) : [v]).forEach(function (k) { c[k] = (c[k] || 0) + 1; }); });
+    return c;
+  }
+  var members = ($(".pub-members").textContent || "").split("|").filter(Boolean);
+  var mc = {}; members.forEach(function (m) { mc[m] = items.filter(function (li) { return li.dataset.authors.indexOf(m) > -1; }).length; });
+  members.filter(function (m) { return mc[m] > 0; }).sort(function (a, b) { return mc[b] - mc[a]; })
+    .forEach(function (m) { opt(memSel, m, m + " (" + mc[m] + ")"); });
+  var vc = counts("venue");
+  Object.keys(vc).sort(function (a, b) { return vc[b] - vc[a] || a.localeCompare(b); })
+    .forEach(function (v) { opt(venSel, v, v + " (" + vc[v] + ")"); });
+
+  function apply() {
+    var s = (q.value || "").toLowerCase().trim(), y0 = +fromSel.value, y1 = +toSel.value,
+        mem = memSel.value, ven = venSel.value, sort = sortSel.value, n = 0;
+    if (y0 > y1) { var t = y0; y0 = y1; y1 = t; }
+    items.forEach(function (li) {
+      var y = +li.dataset.year;
+      var ok = (f === "all" || li.dataset.type === f) && y >= y0 && y <= y1 &&
+               (!mem || li.dataset.authors.indexOf(mem) > -1) && (!ven || li.dataset.venue === ven) &&
+               (!s || li.textContent.toLowerCase().indexOf(s) > -1);
+      li.hidden = !ok; if (ok) n++;
+    });
+    if (sort === "title") {
+      items.slice().sort(function (a, b) { return a._t.localeCompare(b._t); }).forEach(function (li) { flat.appendChild(li); });
+      groups.forEach(function (g) { g.hidden = true; }); flat.hidden = false;
+    } else {
+      flat.hidden = true;
+      var asc = sort === "old";
+      groups.slice().sort(function (a, b) { return asc ? a.dataset.year - b.dataset.year : b.dataset.year - a.dataset.year; })
+        .forEach(function (g) { list.insertBefore(g, flat); });
+      groups.forEach(function (g) {
+        var ol = g.querySelector(".pubs"), y = g.dataset.year;
+        items.filter(function (li) { return li.dataset.year === y; })
+          .sort(function (a, b) { return asc ? b._i - a._i : a._i - b._i; }).forEach(function (li) { ol.appendChild(li); });
+        g.hidden = !g.querySelector(".pub:not([hidden])");
+      });
+    }
+    count.textContent = n + (n === 1 ? " publication" : " publications");
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () {
+    btns.forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); f = b.dataset.f; apply(); }); });
+  [sortSel, fromSel, toSel, memSel, venSel].forEach(function (el) { el.addEventListener("change", apply); });
+  q.addEventListener("input", apply);
+  $(".pub-reset").addEventListener("click", function () {
+    q.value = ""; sortSel.value = "new"; fromSel.value = years[0]; toSel.value = years[years.length - 1]; memSel.value = ""; venSel.value = "";
+    btns.forEach(function (x) { x.classList.toggle("on", x.dataset.f === "all"); }); f = "all"; apply();
+  });
+  function preset() {
+    var m = null, y0 = null, y1 = null;
+    try {
+      var u = new URLSearchParams(location.search);
+      m = u.get("member") || sessionStorage.getItem("pubMember");
+      y0 = u.get("from") || sessionStorage.getItem("pubFrom");
+      y1 = u.get("to") || sessionStorage.getItem("pubTo");
+      ["pubMember", "pubFrom", "pubTo"].forEach(function (k) { sessionStorage.removeItem(k); });
+    } catch (e) {}
+    if (m && !Array.prototype.some.call(memSel.options, function (o) { return o.value === m; })) {
+      var c = items.filter(function (li) { return li.dataset.authors.indexOf(m) > -1; }).length;
+      if (c) opt(memSel, m, m + " (" + c + ")");
+    }
+    if (m && Array.prototype.some.call(memSel.options, function (o) { return o.value === m; })) { memSel.value = m; }
+    var lo = years[0], hi = years[years.length - 1];
+    if (m || y0 || y1) {
+      fromSel.value = y0 ? Math.min(Math.max(+y0, lo), hi) : lo;
+      toSel.value = y1 ? Math.min(Math.max(+y1, lo), hi) : hi;
+    }
+    apply();
+  }
+  window.addEventListener("hashchange", function () { if (location.hash === "#publications") preset(); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-member]");
+    if (a) { try {
+      sessionStorage.setItem("pubMember", a.getAttribute("data-member"));
+      if (a.getAttribute("data-from")) sessionStorage.setItem("pubFrom", a.getAttribute("data-from"));
+      if (a.getAttribute("data-to")) sessionStorage.setItem("pubTo", a.getAttribute("data-to"));
+    } catch (x) {} }
+  });
+  preset();
+})();
+</script>

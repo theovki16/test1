@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ partial "banner.html" . }}
+<div class="container page-body">
+  {{ with .Content }}<div class="card prose">{{ . }}</div>{{ end }}
+  <div class="news-list">
+    {{ range .Pages.ByDate.Reverse }}
+      <a class="card news-item" href="{{ .RelPermalink }}">
+        <p class="meta">{{ .Date.Format "2 January 2006" }}</p>
+        <h3>{{ .Title }}</h3>
+        <p>{{ .Summary | plainify | truncate 180 }}</p>
+        <span class="more">Read more &rsaquo;</span>
+      </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

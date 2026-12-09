@@ -1,0 +1,28 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <a class="brand-uni" href="https://unige.it/" title="Università di Genova">
+        <img src="{{ "images/unige-marchio.svg" | relURL }}" alt="Università di Genova" width="478" height="121">
+      </a>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <a class="brand-lab" href="{{ "/" | relURL }}">
+        <picture>
+          <source media="(max-width:860px)" srcset="{{ "images/logo-short.svg" | relURL }}">
+          <img class="brand-logo" src="{{ "images/logo.svg" | relURL }}" alt="{{ site.Params.shortName }} - {{ site.Params.tagline }}" width="2001" height="343">
+        </picture>
+      </a>
+    </div>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">
+      <span class="sr-only">Menu</span><span class="bar"></span>
+    </button>
+    <nav id="main-nav" class="main-nav" aria-label="Main">
+      <ul>
+        {{ $current := . }}
+        {{ range site.Menus.main }}
+          {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
+          <li{{ if $active }} class="active"{{ end }}><a href="{{ .URL }}">{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+  </div>
+</header>

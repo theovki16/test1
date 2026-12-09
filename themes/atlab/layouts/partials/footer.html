@@ -1,0 +1,59 @@
+<section class="quicklinks">
+  <div class="container ql-row">
+    {{ range site.Params.quicklinks }}
+      <a class="ql" href="{{ .url | relURL }}">
+        <span class="ql-title">{{ .title }}</span>
+        <span class="ql-text">{{ .text }}</span>
+      </a>
+    {{ end }}
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>{{ site.Params.shortName }}</h3>
+      <p>{{ site.Params.tagline }}<br>{{ site.Params.institution }}</p>
+      <p>{{ site.Params.office }}<br>
+        <a href="{{ "contact/" | relURL }}">Contacts &rsaquo;</a></p>
+    </div>
+    <div>
+      <h3>Site map</h3>
+      <ul>
+        {{ range site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+      </ul>
+    </div>
+    <div>
+      <h3>Latest news</h3>
+      <ul>
+        {{ range first 4 (where site.RegularPages "Section" "news") }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+    <div>
+      <h3>Links</h3>
+      <ul>
+        <li><a href="https://unige.it/">University of Genova</a></li>
+        <li><a href="https://dime.unige.it/">DIME - UniGe</a></li>
+        <li><a href="https://immseat.phd.unige.it/">PhD programme IMMSEAT</a></li>
+        <li><a href="https://www.turbscale.com/">TSCALE (MSCA)</a></li>
+        <li><a href="https://www.compose-msca.com/">COMPOSE (MSCA)</a></li>
+        {{ with site.Params.github }}<li><a href="{{ . }}">GitHub</a></li>{{ end }}
+        {{ with site.Params.linkedin }}<li><a href="{{ . }}">LinkedIn</a></li>{{ end }}
+        {{ with site.Params.youtube }}<li><a href="{{ . }}">YouTube</a></li>{{ end }}
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; {{ now.Year }} {{ site.Params.shortName }} - DIME, Università degli Studi di Genova · VAT 00754150100</span>
+    <nav class="legal-links" aria-label="Legal">
+      <a href="{{ "privacy/" | relURL }}">Privacy</a>
+      <a href="{{ "cookie-policy/" | relURL }}">Cookies</a>
+      <a href="{{ "legal-notes/" | relURL }}">Legal notes</a>
+      <a href="{{ "accessibility/" | relURL }}">Accessibility</a>
+      <button type="button" class="cc-open" data-cookie-settings>Cookie settings</button>
+    </nav>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z" fill="currentColor"/></svg></button>

@@ -1,0 +1,60 @@
+{{ define "main" }}
+{{ partial "banner.html" . }}
+{{ $p := index (where site.Data.people.members "id" .Params.person) 0 }}
+<div class="container page-body">
+  <article class="card profile">
+    <div class="profile-side">
+      {{ partial "person-photo.html" $p }}
+      {{ partial "person-links.html" $p }}
+      {{ if or $p.phone $p.office_hours }}
+      <dl class="profile-contact">
+        {{ with $p.phone }}<dt>Phone</dt><dd><a href="tel:{{ replace . " " "" }}">{{ . }}</a></dd>{{ end }}
+        {{ with $p.office_hours }}<dt>Office hours</dt><dd>{{ . }}</dd>{{ end }}
+      </dl>
+      {{ end }}
+    </div>
+    <div class="profile-main prose">
+      <h2 class="profile-name">{{ $p.name }}</h2>
+      <p class="role">{{ $p.role }}{{ with $p.role2 }}<br>{{ . }}{{ end }}</p>
+      {{ with $p.affiliation }}<p class="affil">{{ . }}</p>{{ end }}
+      {{ with $p.duties }}<ul class="profile-duties">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      {{ if or $p.timeline $p.current }}
+      <ol class="tl">
+        {{ range $p.timeline }}<li><span class="tl-y">{{ .years }}</span><span class="tl-t">{{ .text }}{{ with .note }}<small>{{ . }}</small>{{ end }}</span></li>{{ end }}
+        {{ with $p.current }}<li class="tl-cur"><span class="tl-y">Current position</span><span class="tl-t">{{ . }}</span></li>{{ end }}
+      </ol>
+      {{ end }}
+      {{ with $p.keywords }}<ul class="kw">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      {{ with $p.topics }}<h3>Research interests</h3><p>{{ . }}</p>{{ end }}
+      {{ with .Content }}<h3>Biography</h3>{{ . }}{{ end }}
+      {{ with $p.contributions }}<h3>ATLab contributions</h3><ul class="profile-contrib">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      {{ with $p.teaching }}<h3>Teaching</h3><ul class="profile-teaching">{{ range . }}<li>{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}{{ with .note }} <span class="course-note">({{ . }})</span>{{ end }}</li>{{ end }}</ul><p class="course-src">Course pages on <a href="https://corsi.unige.it/en">corsi.unige.it</a>, academic year 2026/2027.</p>{{ end }}
+      {{ with $p.pubname }}
+        {{ $name := . }}
+        {{/* Only papers from the years at ATLab (end + 1 allowed) with at least one other ATLab author */}}
+        {{ $from := $p.start | default 0 }}
+        {{ $to := 9999 }}{{ with $p.end }}{{ $to = add . 1 }}{{ end }}
+        {{ $others := slice }}{{ range site.Data.publications.highlight }}{{ if ne . $name }}{{ $others = $others | append . }}{{ end }}{{ end }}
+        {{ $mine := slice }}
+        {{ range $it := sort site.Data.publications.items "year" "desc" }}
+          {{ if and (in $it.authors $name) (ge $it.year $from) (le $it.year $to) }}
+            {{ $co := false }}{{ range $others }}{{ if in $it.authors . }}{{ $co = true }}{{ end }}{{ end }}
+            {{ if $co }}{{ $mine = $mine | append $it }}{{ end }}
+          {{ end }}
+        {{ end }}
+        {{ if $mine }}
+          <h3>Recent publications</h3>
+          <ol class="profile-pubs">
+            {{ range first 8 $mine }}
+              <li><span class="pp-year">{{ .year }}</span> {{ if .doi }}<a href="https://doi.org/{{ .doi }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}{{ with .venue }} · <em>{{ . }}</em>{{ end }}</li>
+            {{ end }}
+          </ol>
+          {{ $q := printf "?member=%s" ($name | urlquery) }}{{ with $p.start }}{{ $q = printf "%s&from=%d" $q . }}{{ end }}{{ with $p.end }}{{ $q = printf "%s&to=%d" $q (add . 1) }}{{ end }}
+          <p><a class="profile-all" data-member="{{ $name }}" data-from="{{ $p.start }}" data-to="{{ with $p.end }}{{ add . 1 }}{{ end }}" href="{{ "publications/" | relURL }}{{ $q | safeURL }}">All {{ len $mine }} publications at ATLab &rsaquo;</a>{{ with $p.iris }} · <a class="profile-all" href="{{ . }}">Full list on IRIS (UniGe) &rsaquo;</a>{{ end }}</p>
+        {{ end }}
+      {{ end }}
+      <p class="profile-back"><a href="{{ "people/" | relURL }}">&lsaquo; Back to People</a></p>
+    </div>
+  </article>
+</div>
+{{ end }}

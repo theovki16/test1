@@ -1,0 +1,6 @@
+{{/* Usage: {{< photo src="images/news/file.jpg" alt="Description" caption="Optional caption" align="right" >}}
+     align: right | left | (empty = centred). Image from static/. */}}
+<figure class="photo{{ with .Get "align" }} photo-{{ . }}{{ end }}">
+  <img src="{{ .Get "src" | relURL }}" alt="{{ .Get "alt" }}" loading="lazy">
+  {{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

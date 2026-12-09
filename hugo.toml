@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------
+#  ATLab website — Hugo configuration
+#  Change baseURL to where the site will live, e.g.
+#    https://<github-user>.github.io/atlab-site/   (GitHub Pages)
+#    https://atlab.dime.unige.it/                   (custom domain)
+# ---------------------------------------------------------------
+baseURL      = "https://theovki16.github.io/test1/"
+languageCode = "en-gb"
+title        = "ATLab - Aerodynamics and Turbomachinery Laboratory"
+theme        = "atlab"
+enableRobotsTXT = true
+
+[params]
+  shortName   = "ATLab"
+  tagline     = "Aerodynamics and Turbomachinery Laboratory"
+  institution = "DIME - University of Genova"
+  description = "Experimental and data-driven research on the aerodynamics of turbomachinery and aero-engine components at the University of Genova."
+  office      = "Viale Cambiaso 4, 16145 Genova, Italy"            # offices and laboratory
+  address     = "DIME, Via all'Opera Pia 15, 16145 Genova, Italy"  # official address
+  linkedin    = ""                           # optional, full URL
+  github   = "https://github.com/atlab-unige"   # TODO: replace with the real organisation URL (leave "" to hide it)
+  youtube     = ""                           # optional, full URL
+
+  # "Quick link" tiles shown on the home page and in the footer
+  [[params.quicklinks]]
+    title = "Research"
+    text  = "What we study"
+    url   = "research/"
+  [[params.quicklinks]]
+    title = "Facilities"
+    text  = "Wind tunnels & measurement"
+    url   = "facilities/"
+  [[params.quicklinks]]
+    title = "Publications"
+    text  = "Papers & theses"
+    url   = "publications/"
+  [[params.quicklinks]]
+    title = "Join us"
+    text  = "PhD & thesis projects"
+    url   = "contact/"
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "News"
+    pageRef = "/news"
+    weight = 20
+  [[menus.main]]
+    name = "Research"
+    pageRef = "/research"
+    weight = 30
+  [[menus.main]]
+    name = "Facilities"
+    pageRef = "/facilities"
+    weight = 40
+  [[menus.main]]
+    name = "People"
+    pageRef = "/people"
+    weight = 50
+  [[menus.main]]
+    name = "Publications"
+    pageRef = "/publications"
+    weight = 60
+  [[menus.main]]
+    name = "Databases"
+    pageRef = "/databases"
+    weight = 65
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 70
+
+[markup.goldmark.renderer]
+  unsafe = true   # allows raw HTML inside Markdown pages

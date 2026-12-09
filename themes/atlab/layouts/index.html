@@ -1,0 +1,42 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="container hero-inner">
+    <h1>{{ site.Params.tagline }}</h1>
+    <p class="lead">{{ site.Params.description }}</p>
+    <p><a class="btn" href="{{ "research/" | relURL }}">Our research</a>
+       <a class="btn btn-ghost" href="{{ "people/" | relURL }}">Meet the team</a></p>
+  </div>
+</section>
+
+<div class="container page-body home-grid">
+  <section class="card prose">
+    {{ .Content }}
+  </section>
+
+  <aside class="card">
+    <h2 class="card-title">Latest news</h2>
+    <ul class="side-news">
+      {{ range first 4 (where site.RegularPages.ByDate.Reverse "Section" "news") }}
+        <li><span class="meta">{{ .Date.Format "02 Jan 2006" }}</span>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{ end }}
+    </ul>
+    <a class="more" href="{{ "news/" | relURL }}">All news &rsaquo;</a>
+  </aside>
+</div>
+
+{{ with .Params.highlights }}
+<div class="container">
+  <h2 class="section-heading">Research highlights</h2>
+  <div class="tiles">
+    {{ range . }}
+      <a class="tile card" href="{{ .url | relURL }}">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <span class="more">More &rsaquo;</span>
+      </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+{{ end }}

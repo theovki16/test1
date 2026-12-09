@@ -1,0 +1,201 @@
+# One entry per person, shown on the People page.
+# group: faculty | researchers | phd | alumni   (a group with no entries is not shown)
+# Fields: name, role, role2 (optional second line), affiliation (optional), topics (optional),
+#         photo (square image in static/images/people/, e.g. images/people/simoni.jpg),
+#         email, scholar, linkedin, orcid, web (full URLs; leave out or "" to hide the icon)
+# years: time at ATLab, shown as a tag on the card (e.g. "Since 2025" or "2023 – 2024").
+# start / end: first and last year at ATLab (numbers). On the profile, only publications from start to end + 1
+#         (one year allowed for papers published after leaving) and with at least one other ATLab author are listed.
+# current: current position (for alumni). timeline: list of {years, text, note} shown on the profile page.
+# Profile page extras (optional): duties (list of extra roles),
+#         keywords (list), contributions (list), phone, office_hours, iris (URL of the IRIS
+#         publication list), teaching (list of courses: name, optional note, url of the page on corsi.unige.it).
+# Profile pages: set id, profile: true and pubname (the name as written in data/publications.yaml),
+#         then create content/people/<id>.md with the biography. The card then links to that page.
+members:
+  - name: "Daniele Simoni"
+    id: daniele-simoni
+    profile: true
+    pubname: "D. Simoni"
+    group: faculty
+    role: "Full Professor"
+    role2: "Lab Director"
+    duties: ["Coordinator of the PhD programme IMMSEAT"]
+    phone: "+39 010 353 2458"
+    office_hours: "By appointment, to be arranged by email"
+    iris: "https://iris.unige.it/cris/rp/rp10716"
+    teaching:
+      - { name: "Gasdynamics", note: "MSc Mechanical Engineering - Energy and Aeronautics", url: "https://corsi.unige.it/en/off.f/2026/ins/95373" }
+      - { name: "Aeroengines", note: "MSc Mechanical Engineering - Energy and Aeronautics", url: "https://corsi.unige.it/en/off.f/2026/ins/95383" }
+      - { name: "Experimental Methods for Fluid Machinery and Energy Systems", note: "MSc Mechanical Engineering - Energy and Aeronautics", url: "https://corsi.unige.it/en/off.f/2026/ins/95389" }
+      - { name: "Fluid Machinery", note: "BSc Energy Engineering", url: "https://corsi.unige.it/en/off.f/2026/ins/95417" }
+    topics: "Aero-engines, wind tunnel design, transition and separation, PIV"
+    email: "daniele.simoni@unige.it"
+    scholar: ""    # TODO: Google Scholar profile URL
+    linkedin: "https://www.linkedin.com/in/daniele-simoni-41815737/"
+
+  - name: "Davide Lengani"
+    id: davide-lengani
+    profile: true
+    pubname: "D. Lengani"
+    group: faculty
+    role: "Associate Professor"
+    topics: "Unsteady blade interactions in turbines, boundary layer separation and flow control, turbine aeroacoustics, tip leakage flows and heat transfer; advanced post-processing of experimental and high-fidelity CFD data (FFT, wavelets, POD, DMD)"
+    office_hours: "By appointment, to be requested by email or Teams"
+    iris: "https://iris.unige.it/cris/rp/rp04216"
+    teaching:
+      - { name: "Big Data Analytics for Fluid Machinery", url: "https://corsi.unige.it/en/off.f/2026/ins/95405" }
+      - { name: "Combustion", url: "https://corsi.unige.it/en/off.f/2026/ins/95396" }
+      - { name: "Machines and Systems for Energy and Propulsion", url: "https://corsi.unige.it/en/off.f/2026/ins/95517" }
+      - { name: "Design Methods for Fluid Machinery and Energy Systems", url: "https://corsi.unige.it/en/off.f/2026/ins/95393" }
+      - { name: "Experimental Methods for Fluid Machinery and Energy Systems", url: "https://corsi.unige.it/en/off.f/2026/ins/95389" }
+    email: "davide.lengani@unige.it"
+    scholar: "https://scholar.google.com/citations?user=SaeyCu4AAAAJ"
+    linkedin: ""   # TODO: LinkedIn profile URL
+    orcid: "https://orcid.org/0000-0001-6347-0817"
+
+  - name: "Matteo Dellacasagrande"
+    id: matteo-dellacasagrande
+    profile: true
+    pubname: "M. Dellacasagrande"
+    photo: "images/people/dellacasagrande.jpg"
+    group: researchers
+    role: "Research Fellow"
+    years: "Since 2015"
+    start: 2015
+    timeline:
+      - { years: "2015 – present", text: "PhD student, then Research Fellow at ATLab" }
+    duties: ["Member of the Joint Teacher-Student Committee of the Polytechnic School"]
+    office_hours: "By appointment, to be arranged by email"
+    iris: "https://iris.unige.it/cris/rp/rp19399"
+    teaching:
+      - { name: "Heat Engines", note: "BSc Naval Engineering", url: "https://corsi.unige.it/en/off.f/2026/ins/97606" }
+      - { name: "Aeroengines", note: "MSc Mechanical Engineering - Energy and Aeronautics", url: "https://corsi.unige.it/en/off.f/2026/ins/95383" }
+      - { name: "Design Methods for Fluid Machinery and Energy Systems", note: "MSc Mechanical Engineering - Energy and Aeronautics", url: "https://corsi.unige.it/en/off.f/2026/ins/95393" }
+    topics: "Boundary layer separation and transition mechanisms; turbulence modelling; axial compressor and turbine aerodynamics; aeroacoustics of low-speed fans"
+    keywords: ["Experimental aerodynamics", "CFD", "Experimental aeroacoustics"]
+    contributions: ["Research projects", "Teaching", "Supervision"]
+    email: "matteo.dellacasagrande@unige.it"
+    scholar: "https://scholar.google.com/citations?user=LSJGxyQAAAAJ"
+    linkedin: "https://www.linkedin.com/in/matteo-dellacasagrande-1a079184/"
+
+  - name: "Gustavo Filipe do Carmo Lopes"
+    photo: "images/people/lopes.jpg"
+    id: gustavo-lopes
+    profile: true
+    pubname: "G. Lopes"
+    group: researchers
+    role: "Postdoctoral Researcher"
+    role2: "MSCA Fellow"
+    duties: ["Principal investigator of COMPOSE (Marie Skłodowska-Curie Postdoctoral Fellowship, Horizon Europe)"]
+    years: "Since 2025"
+    start: 2025
+    timeline:
+      - { years: "2025 – present", text: "Postdoctoral Researcher and MSCA Fellow at ATLab" }
+    topics: "Boundary layer transition, unsteady wake and boundary layer interactions, loss mechanisms in turbomachinery, large-scale data analytics on HPC, turbulent data compression"
+    keywords: ["Boundary layer transition", "Unsteady flows", "Modal decomposition", "GPU and HPC data analytics"]
+    contributions:
+      - "Research: principal investigator of COMPOSE (Marie Skłodowska-Curie Postdoctoral Fellowship, Horizon Europe)"
+      - "Experiments: time-resolved PIV on a flat plate with a moving-bar wake generator"
+      - "Software: open GPU tools for triadic energy transfer and compression of turbulent flow data"
+    email: "gustavo.filipe.docarmolopes@edu.unige.it"
+    linkedin: "https://www.linkedin.com/in/gustavo-lopes/"
+    scholar: "https://scholar.google.com/citations?user=jG8Fjx4AAAAJ"
+
+  - name: "Daniele Petronio"
+    photo: "images/people/petronio.jpg"
+    id: daniele-petronio
+    profile: true
+    pubname: "D. Petronio"
+    group: researchers
+    role: "Postdoctoral Researcher"
+    years: "Since 2019"
+    start: 2019
+    timeline:
+      - { years: "2019 – 2023", text: "PhD student at ATLab" }
+      - { years: "2023 – present", text: "Postdoctoral Researcher at ATLab" }
+    topics: "Aerodynamics of turbomachinery"
+    keywords: ["Experiments", "Data analysis", "Turbulence modelling"]
+    contributions:
+      - "Experimental facilities"
+      - "Software development"
+      - "Teaching assistant"
+    email: "daniele.petronio@edu.unige.it"
+    linkedin: "https://www.linkedin.com/in/daniele-petronio-38b572227/"
+
+  - name: "Piero Cozzi"
+    id: piero-cozzi
+    profile: true
+    pubname: "P. Cozzi"
+    group: phd
+    photo: "images/people/cozzi.jpg"
+    role: "PhD student"
+    years: "Since 2026"
+    start: 2026
+    timeline:
+      - { years: "Sep – Oct 2026", text: "Erasmus+ post-Research Master mobility at ATLab", note: "from the von Karman Institute for Fluid Dynamics" }
+      - { years: "2026 – present", text: "PhD student at ATLab" }
+    affiliation: "PhD programme IMMSEAT, 42nd cycle"
+    topics: "Pressure reconstruction methods from PIV measurements"
+    email: "piero.cozzi@edu.unige.it"
+    scholar: ""    # TODO: Google Scholar profile URL
+    linkedin: "https://www.linkedin.com/in/piero-cozzi-8a8553214/"
+
+  - name: "Theodoros Panagiotis Kokkos"
+    id: theodoros-panagiotis-kokkos
+    profile: true
+    pubname: "T. P. Kokkos"
+    group: phd
+    photo: "images/people/kokkos.jpg"
+    role: "PhD student"
+    years: "Since 2026"
+    start: 2026
+    timeline:
+      - { years: "Sep – Oct 2026", text: "Erasmus+ post-Research Master mobility at ATLab", note: "from the von Karman Institute for Fluid Dynamics" }
+      - { years: "2026 – present", text: "PhD student at ATLab" }
+    affiliation: "PhD programme IMMSEAT, 42nd cycle"
+    topics: "Compressor stall explanation and prediction for next-generation aero-engines"
+    email: "theodorospanagiotis.kokkos@edu.unige.it"
+    scholar: ""    # TODO: Google Scholar profile URL
+    linkedin: "https://www.linkedin.com/in/theodoros-panagiotis-kokkos/"
+
+  - name: "Nicola Pira"
+    id: nicola-pira
+    profile: true
+    pubname: "N. Pira"
+    photo: "images/people/pira.jpg"
+    group: phd
+    role: "PhD student"
+    years: "Since 2025"
+    start: 2025
+    keywords: ["Turbomachinery aerodynamics", "Transonic flows", "Experimental fluid dynamics", "Schlieren imaging", "Data-driven methods"]
+    timeline:
+      - { years: "2025 – present", text: "PhD student at ATLab" }
+    contributions:
+      - "Experimental aerodynamics: design and execution of experimental campaigns on linear turbine cascades under transonic conditions, including pressure distributions, wake traverses and loss characterisation"
+      - "Optical diagnostics: development and application of Schlieren imaging to study shock waves, vortex shedding and unsteady flow structures"
+      - "Wind tunnel design and commissioning: contribution to the new closed-loop transonic wind tunnel for low-pressure turbine cascades (flow quality, components, Mach and Reynolds number, periodicity)"
+      - "Data processing: MATLAB and Python tools for image analysis, statistics and data-driven methods such as POD"
+      - "Numerical and experimental integration: analysis of high-fidelity CFD results together with experiments to investigate loss mechanisms"
+      - "Teaching: Cultore della Materia in Fluid Machinery (Mechanical Engineering) and supervision of BSc and MSc theses"
+    topics: "Experimental aerodynamics of turbomachinery, with a focus on low-pressure turbines and transonic flow physics: shock-wave/boundary-layer interactions, trailing-edge flow dynamics, vortex shedding and unsteady phenomena. Advanced optical diagnostics (high-speed Schlieren imaging) combined with image processing, data-driven methods and high-fidelity CFD to investigate flow structures and aerodynamic losses."
+    email: "nicola.pira@edu.unige.it"
+    linkedin: "https://www.linkedin.com/in/nicola-pira-0a0866272/"
+
+  # Alumni: former PhD students, postdocs and visitors.
+  - name: "Lanyi Yan"
+    photo: "images/people/yan.jpg"
+    id: lanyi-yan
+    profile: true
+    pubname: "L. Yan"
+    group: alumni
+    role: "Visiting PhD student"
+    years: "2023 – 2024"
+    start: 2023
+    end: 2024
+    current: "Boya Postdoctoral Fellow, Peking University"
+    timeline:
+      - { years: "2023 – 2024", text: "Visiting PhD student at ATLab", note: "from Harbin Engineering University" }
+    topics: "Unsteady flow and aeroacoustics of low-pressure turbines"
+    keywords: ["CFD", "Aeroacoustics", "Flow-acoustic interaction"]
+    email: "yly@pku.edu.cn"

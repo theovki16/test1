@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>News on ATLab - Aerodynamics and Turbomachinery Laboratory</title><link>https://theovki16.github.io/test1/news/</link><description>Recent content in News on ATLab - Aerodynamics and Turbomachinery Laboratory</description><generator>Hugo</generator><language>en-gb</language><lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://theovki16.github.io/test1/news/index.xml" rel="self" type="application/rss+xml"/><item><title>The new ATLab website is online</title><link>https://theovki16.github.io/test1/news/website-online/</link><pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate><guid>https://theovki16.github.io/test1/news/website-online/</guid><description>&lt;p>Welcome to the new website of the Aerodynamics and Turbomachinery Laboratory.
+Here you will find our research topics, facilities, people and publications,
+along with news on projects, seminars and open positions.&lt;/p>
+&lt;!-- To add a news item, copy this file, rename it, and change the title, date and text. --></description></item><item><title>Example: upcoming seminar (edit or delete me)</title><link>https://theovki16.github.io/test1/news/example-seminar/</link><pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate><guid>https://theovki16.github.io/test1/news/example-seminar/</guid><description>&lt;p>This is an example news item. Use news items for seminars, conference papers,
+thesis defences, new projects and open positions.&lt;/p>
+&lt;table>
+ &lt;thead>
+ &lt;tr>
+ &lt;th>&lt;/th>
+ &lt;th>&lt;/th>
+ &lt;/tr>
+ &lt;/thead>
+ &lt;tbody>
+ &lt;tr>
+ &lt;td>&lt;strong>When&lt;/strong>&lt;/td>
+ &lt;td>Day, date, time&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>&lt;strong>Where&lt;/strong>&lt;/td>
+ &lt;td>Room, DIME - Villa Cambiaso&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>&lt;strong>Speaker&lt;/strong>&lt;/td>
+ &lt;td>Name, affiliation&lt;/td>
+ &lt;/tr>
+ &lt;/tbody>
+&lt;/table>
+&lt;p>Short abstract of the talk.&lt;/p></description></item><item><title>VKI Research Master graduates join our group through Erasmus+ mobility</title><link>https://theovki16.github.io/test1/news/vki-erasmus-mobility/</link><pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate><guid>https://theovki16.github.io/test1/news/vki-erasmus-mobility/</guid><description>Fresh from the von Karman Institute, Theodoros and Piero spend two months with ATLab thanks to Erasmus+, working on compressor stall and on pressure reconstruction from PIV, before starting their PhD in Genova.</description></item></channel></rss>

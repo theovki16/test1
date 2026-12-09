@@ -1,1 +1,0 @@
-{{ if .photo }}<img class="person-photo" src="{{ .photo | relURL }}" alt="{{ .name }}" loading="lazy">{{ else }}<div class="avatar" aria-hidden="true">{{ range first 2 (split .name " ") }}{{ substr . 0 1 }}{{ end }}</div>{{ end }}
